@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Ruta del Cafetero Cooperado · Cafinorte</title>
+<meta name="claude:search" content="Curso gamificado de cooperativismo para caficultores del norte del Tolima, con la marca de Cafinorte. Se recorre una ruta de cinco niveles con lecciones cortas, retos de verdadero o falso, selección y emparejar, una prueba final y un certificado para guardar. Funciona en celular y computador; el avance queda guardado en el dispositivo y se puede pasar a otro con un código.">
+<meta name="theme-color" content="#006D34">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Palanquin+Dark:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#006D34;--g2:#0a8a45;--r:#ED1B34;--l:#8DBE23;--y:#F2B705;--ink:#1A1A1A;--mut:#5b5b5b;--bg:#FAF9F6;--card:#fff;--line:#e6e3da}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.5 "DM Sans",system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:"Palanquin Dark","DM Sans",system-ui,sans-serif;line-height:1.15;margin:0 0 .5rem}
+h1{font-size:clamp(1.9rem,6vw,2.6rem)} h2{font-size:clamp(1.5rem,4.6vw,2rem)} h3{font-size:1.2rem}
+p{margin:.4rem 0 .9rem}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:0 16px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:3px solid var(--g);padding-top:env(safe-area-inset-top)}
+.top .wrap{display:flex;align-items:center;gap:12px;min-height:64px}
+.top img{width:46px;height:46px;border-radius:12px}
+.brand{flex:1;min-width:0;font-family:"Palanquin Dark",sans-serif;font-weight:700;line-height:1.1}
+.brand small{display:block;font:500 .72rem "DM Sans",sans-serif;color:var(--mut)}
+.pill{display:flex;align-items:center;gap:6px;background:var(--ink);color:var(--y);border-radius:999px;padding:6px 12px;font-weight:700;white-space:nowrap}
+.pill svg{width:18px;height:18px}
+main{padding:20px 0 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin-bottom:16px}
+.hero{background:linear-gradient(135deg,var(--g),#0b5a2e);color:#fff;border:0}
+.hero p{color:#eaf6ee}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:54px;padding:12px 22px;border:0;border-radius:16px;background:var(--g);color:#fff;font-weight:700;font-size:1.05rem;text-decoration:none;box-shadow:0 4px 0 #004a24;transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #004a24}
+.btn.red{background:var(--r);box-shadow:0 4px 0 #a8101f}
+.btn.gold{background:var(--y);color:var(--ink);box-shadow:0 4px 0 #b88a00}
+.btn.ghost{background:#fff;color:var(--g);border:2px solid var(--g);box-shadow:none}
+.btn.full{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:54px;padding:12px 14px;border:2px solid var(--line);border-radius:14px;font:inherit;background:#fff}
+textarea{min-height:120px;font-size:.85rem;word-break:break-all}
+input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.mut{color:var(--mut);font-size:.92rem}
+.bar{height:16px;background:#e9efe9;border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--l),var(--g));border-radius:99px;transition:width .6s}
+.stage{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;gap:8px}
+.path{position:relative;margin:8px 0}
+.node{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:20px;padding:14px;margin:0 0 14px;position:relative}
+.node:nth-child(even){margin-left:22px}.node:nth-child(odd){margin-right:22px}
+.node .ic{flex:none;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:30px;background:#eef7e0;border:3px solid var(--l)}
+.node.done .ic{background:var(--g);border-color:var(--g)}
+.node.lock{opacity:.55;background:#f3f1ea}
+.node.lock .ic{background:#ddd;border-color:#bbb;filter:grayscale(1)}
+.node.now{border-color:var(--g);box-shadow:0 0 0 4px rgba(0,109,52,.15)}
+.node b{display:block;font-family:"Palanquin Dark",sans-serif;font-size:1.1rem;line-height:1.2}
+.stars{color:var(--y);letter-spacing:2px;font-size:1.1rem}
+.stars s{color:#d6d3c8;text-decoration:none}
+.dots{display:flex;gap:6px;margin-bottom:14px}
+.dots i{flex:1;height:8px;border-radius:9px;background:#e4e1d6}
+.dots i.on{background:var(--g)}
+.tip{display:flex;gap:12px;align-items:flex-start;background:#fff8dc;border:2px solid var(--y);border-radius:18px;padding:12px 14px;margin:14px 0}
+.tip svg{flex:none;width:52px;height:52px}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 10px;min-height:56px;font-weight:500;color:var(--ink)}
+.opt:active{background:#f1f8ea}
+.opt.ok{background:#e4f5e8;border-color:var(--g)}
+.opt.no{background:#fde7ea;border-color:var(--r)}
+.opt.dim{opacity:.55}
+.fb{border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:500}
+.fb.ok{background:#e4f5e8;border:2px solid var(--g)}
+.fb.no{background:#fde7ea;border:2px solid var(--r)}
+.listen{background:none;border:2px solid var(--g);color:var(--g);border-radius:99px;padding:6px 14px;font-weight:700;min-height:40px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mgrid .opt{margin:0;font-size:.95rem;padding:10px;min-height:64px}
+.opt.sel{border-color:var(--y);background:#fff8dc}
+.opt.lockd{background:#e4f5e8;border-color:var(--g);pointer-events:none}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.9rem;margin:14px 0 4px}.chk input{width:22px;height:22px;flex:none;margin-top:2px}
+.opt.shake{animation:sh .35s}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.big{font-family:"Palanquin Dark",sans-serif;font-size:3.2rem;line-height:1;color:var(--g)}
+.cert{width:100%;border-radius:12px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.12);background:#fff}
+.cf{position:fixed;left:0;top:0;width:100%;height:0;pointer-events:none;z-index:20}
+.cf i{position:absolute;top:-20px;width:10px;height:14px;border-radius:2px;animation:fall 2.4s ease-in forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.7}}
+.foot{text-align:center;color:var(--mut);font-size:.85rem;padding:10px 16px 30px}
+.link{background:none;border:0;color:var(--g);text-decoration:underline;font-weight:700;padding:8px 0}
+.err{color:var(--r);font-weight:700}
+ul.plain{padding-left:1.2rem;margin:.3rem 0 .8rem}ul.plain li{margin:.25rem 0}
+@media print{.top,.noprint,.foot{display:none!important}body{background:#fff}main{padding:0}.cert{box-shadow:none;border:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<noscript>Necesita activar JavaScript para hacer el curso.</noscript>
+<script src="config.js"></script>
+<script>
+/* ===== AJUSTES DE LA COOPERATIVA (cámbielos aquí) ===== */
+var CFG={
+  coop:"Cooperativa de Caficultores del Norte del Tolima Ltda",
+  sigla:"CAFINORTE",
+  nit:"890.701.550-7",
+  horas:3,            /* intensidad horaria que dice el certificado */
+  gerente:"",         /* nombre del gerente (opcional, sale bajo la firma) */
+  cargo:"Gerente",
+  whatsapp:"",        /* número de la cooperativa con 57, ej. 573001234567; vacío = el usuario elige el contacto */
+  minimo:70,          /* % mínimo para aprobar (debe coincidir con config.minimo en la base) */
+  api:"",             /* URL del proyecto Supabase, ej. https://abcd1234.supabase.co */
+  key:"",             /* clave pública (anon / publishable) del proyecto */
+  verify:""           /* dirección pública de verificar.html, ej. https://usuario.github.io/capacitacioncafinorte/verificar.html */
+};
+if(window.CN_CONFIG)for(var k in CN_CONFIG)CFG[k]=CN_CONFIG[k];
+if(!CFG.verify&&/^https?:/.test(location.protocol))CFG.verify=new URL("verificar.html",location.href).href;
+var LOGO="data:image/webp;base64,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";
+</script>
+<script>/* QR: qrcode-generator, MIT (Kazuhiko Arase) */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+/* ===== CONTENIDO ===== */
+var LV=[
+{id:1,t:"La semilla",s:"¿Qué es una cooperativa?",e:"🌱",
+ ls:[
+ {t:"Una empresa de nosotros",p:["Una cooperativa es una empresa que es de los mismos asociados. Los caficultores se unen, por voluntad propia, para resolver juntos lo que solos es más difícil: vender el café en buenas condiciones, conseguir los insumos y tener quien los respalde."],tip:"Un solo palo no hace monte, vecino. La cooperativa es la unión de muchos."},
+ {t:"Dueño y usuario a la vez",p:["En la cooperativa, el asociado es dueño y también usuario: pone el capital, participa en las decisiones y usa los servicios.","Por eso la cooperativa no busca enriquecer a unos pocos: busca el bienestar de todos sus asociados."],tip:"Si usted es asociado, esta empresa también es suya."},
+ {t:"Así nació Cafinorte",p:["Cafinorte nació en 1971 como respuesta a una necesidad del pequeño productor de café de Fresno, Palocabildo, Herveo, Falán y Mariquita: tener una agremiación que fuera canal de comunicación y de comercialización, y que defendiera sus intereses.","Desde el comienzo ha ido de la mano de la Federación Nacional de Cafeteros de Colombia."],tip:"En la zona de influencia de Cafinorte hay más de 7.600 caficultores."}
+ ],
+ qs:[
+ {id:"1.1",k:"vf",q:"La cooperativa es una empresa de los mismos asociados.",a:true,e:"Así es: los asociados son a la vez los dueños y los usuarios."},
+ {id:"1.2",k:"mc",q:"¿Para qué se unen los caficultores en una cooperativa?",o:["Para que un solo dueño se quede con todas las ganancias","Para resolver juntos necesidades comunes, como vender el café y conseguir insumos","Para competir entre ellos mismos"],a:1,e:"La cooperativa nace de la unión de los productores para resolver juntos sus necesidades."},
+ {id:"1.3",k:"mc",q:"¿En qué año nació Cafinorte?",o:["1947","1971","1998"],a:1,e:"Cafinorte nació en 1971."},
+ {id:"1.4",k:"match",q:"Una cada palabra con su significado.",pairs:[["Asociado","Dueño y usuario de la cooperativa"],["Aporte","Dinero que el asociado deja como capital de la cooperativa"],["Excedente","Lo que sobra al cierre del año después de pagar los gastos"],["Asamblea","Reunión de los asociados para decidir"]],e:"Estas cuatro palabras las vamos a usar durante todo el curso."},
+ {id:"1.5",k:"vf",q:"En la cooperativa manda el que más plata ha aportado.",a:false,e:"Falso. En la cooperativa cada asociado tiene un voto, sin importar cuánto haya aportado."}
+ ]},
+{id:2,t:"Las siete raíces",s:"Los principios cooperativos",e:"🌿",
+ ls:[
+ {t:"Puertas abiertas y un voto por persona",p:["<b>1. Adhesión voluntaria y abierta.</b> Nadie es obligado a ser asociado, y la cooperativa recibe a quien cumpla los requisitos, sin discriminar.","<b>2. Control democrático.</b> Los asociados deciden. Cada uno tiene un voto: un asociado, un voto."],tip:"Aquí vale lo mismo la voz del que tiene una finca grande que la del que tiene una pequeña."},
+ {t:"Todos ponen, todos cuidan",p:["<b>3. Participación económica.</b> Los asociados aportan al capital de forma justa y lo manejan democráticamente.","<b>4. Autonomía e independencia.</b> La cooperativa es de sus asociados y se maneja con independencia."],tip:"Lo que es de todos, lo cuidamos entre todos."},
+ {t:"Aprender, cooperar y servir",p:["<b>5. Educación, formación e información.</b> Los asociados deben conocer su cooperativa. Este curso es un ejemplo.","<b>6. Cooperación entre cooperativas.</b> Unidas, las cooperativas tienen más fuerza.","<b>7. Compromiso con la comunidad.</b> La cooperativa también trabaja por el bienestar de la región."],tip:"Si aprende y enseña a su familia, la cooperativa crece."}
+ ],
+ qs:[
+ {id:"2.1",k:"mc",q:"¿Qué principio dice que cada asociado tiene un voto?",o:["Puertas abiertas","Control democrático: un asociado, un voto","Educación y formación"],a:1,e:"Es el control democrático: un asociado, un voto."},
+ {id:"2.2",k:"vf",q:"Nadie puede ser obligado a ser asociado: el ingreso es voluntario.",a:true,e:"Correcto. Es el principio de adhesión voluntaria y abierta."},
+ {id:"2.3",k:"match",q:"Una cada principio con su ejemplo.",pairs:[["Educación y formación","Un curso como este, para conocer mejor la cooperativa"],["Cooperación entre cooperativas","Cooperativas que se unen para lograr más fuerza"],["Compromiso con la comunidad","La cooperativa trabaja por el bienestar de la región"],["Participación económica","Cada asociado aporta al capital y entre todos lo cuidan"]],e:"Cada principio se vive en cosas del día a día."},
+ {id:"2.4",k:"mc",q:"Un vecino caficultor cumple los requisitos y quiere afiliarse. ¿Qué principio nos dice que debemos recibirlo?",o:["Adhesión voluntaria y abierta","Autonomía e independencia","Cooperación entre cooperativas"],a:0,e:"Las puertas están abiertas a quien cumpla los requisitos."},
+ {id:"2.5",k:"vf",q:"Una entidad de afuera puede decidir por los asociados sin consultarlos.",a:false,e:"Falso. La cooperativa es autónoma e independiente: deciden sus asociados."}
+ ]},
+{id:3,t:"Mis derechos y mis deberes",s:"Lo que me toca como asociado",e:"🤝",
+ ls:[
+ {t:"Mis derechos",p:["Según la ley y el estatuto, el asociado tiene derecho a:","<ul class='plain'><li>Participar y votar en la asamblea.</li><li>Elegir y ser elegido en los cargos de la cooperativa, si cumple los requisitos.</li><li>Usar los servicios de la cooperativa.</li><li>Ser informado de cómo se manejan los recursos.</li><li>Presentar propuestas, quejas y reclamos.</li><li>Recibir los beneficios que decida la asamblea.</li><li>Retirarse voluntariamente.</li></ul>"],tip:"Un derecho que no se usa es como un abono que se queda en el bulto."},
+ {t:"Mis deberes",p:["Ser dueño también trae compromisos. El asociado debe:","<ul class='plain'><li>Conocer y cumplir el estatuto.</li><li>Asistir a las asambleas y a las capacitaciones.</li><li>Hacer sus aportes.</li><li>Usar los servicios y entregar su café a la cooperativa.</li><li>Cuidar los bienes de la cooperativa.</li><li>Cumplir a tiempo sus obligaciones.</li><li>Actuar con honestidad.</li></ul>"],tip:"La cooperativa es fuerte si cada asociado cumple su parte."},
+ {t:"¿Cómo se hace uno asociado de Cafinorte?",p:["Según la página de Cafinorte, los requisitos son:","<ul class='plain'><li>Tener cédula cafetera.</li><li>Certificado del Comité de Cafeteros con el área sembrada en café.</li><li>Fotocopia de la cédula del solicitante y de su cónyuge.</li><li>Pagar la cuota de afiliación y los aportes mínimos.</li><li>Vender café pergamino seco a la cooperativa.</li><li>Diligenciar la solicitud de ingreso.</li><li>Atender la visita del técnico y cumplir los requisitos mínimos del sello FLO.</li></ul>"],tip:"Revise siempre el estatuto vigente o pregunte en su punto de servicio."}
+ ],
+ qs:[
+ {id:"3.1",k:"vf",q:"Un derecho del asociado es recibir información sobre cómo se manejan los recursos de la cooperativa.",a:true,e:"Correcto. La información es un derecho y también una forma de cuidar lo de todos."},
+ {id:"3.2",k:"mc",q:"¿Cuál de estos es un deber del asociado?",o:["Asistir a las asambleas y participar","Quedarse callado aunque vea algo raro","Pedir todo sin hacer los aportes"],a:0,e:"Participar es un deber y también la mejor forma de que lo escuchen."},
+ {id:"3.3",k:"mc",q:"Doña Rosa nunca va a las asambleas ni a las capacitaciones y después se queja de las decisiones. ¿Qué le conviene hacer?",o:["Participar y opinar donde se decide","Seguir quejándose desde la casa","Pedir que se repita todo sin ella"],a:0,e:"Las decisiones las toman quienes participan. Hay que estar y opinar."},
+ {id:"3.4",k:"mc",q:"¿Cuál de estos es un requisito para asociarse a Cafinorte?",o:["Tener cédula cafetera","Tener una tienda propia","Vivir en Bogotá"],a:0,e:"La cédula cafetera es uno de los requisitos que publica Cafinorte."},
+ {id:"3.5",k:"vf",q:"El asociado puede retirarse voluntariamente de la cooperativa.",a:true,e:"Sí, la adhesión es voluntaria y también el retiro, según lo que diga el estatuto."}
+ ]},
+{id:4,t:"La asamblea, donde mandamos todos",s:"Quién decide y quién vigila",e:"🏛️",
+ ls:[
+ {t:"La Asamblea General",p:["Es la máxima autoridad de la cooperativa. Reúne a los asociados (o a sus delegados) y se reúne, por lo menos, una vez al año.","En la asamblea se aprueban las cuentas, se decide qué hacer con los excedentes, se elige a quienes dirigen y vigilan y se reforma el estatuto."],tip:"Un voto por asociado. Su voz cuenta, pero hay que ir."},
+ {t:"Quiénes dirigen",p:["<b>Consejo de Administración.</b> Lo elige la asamblea. Orienta la cooperativa y toma las decisiones de su marcha.","<b>Gerente.</b> Es el representante legal. Ejecuta las decisiones y administra el día a día."],tip:"El Consejo y el gerente trabajan para los asociados, no al revés."},
+ {t:"Quiénes vigilan",p:["<b>Junta de Vigilancia.</b> Es el control social: cuida que se cumplan el estatuto y los derechos y deberes de los asociados.","<b>Revisor Fiscal.</b> Es un contador público independiente que vigila que las cuentas y las decisiones cumplan la ley y los estatutos, y da fe de los estados financieros."],tip:"Vigilar no es pelear: es una garantía para todos."}
+ ],
+ qs:[
+ {id:"4.1",k:"mc",q:"¿Cuál es la máxima autoridad de la cooperativa?",o:["El gerente","La Asamblea General","El Consejo de Administración"],a:1,e:"La Asamblea General, donde participan todos los asociados."},
+ {id:"4.2",k:"match",q:"Una cada órgano con su función.",pairs:[["Asamblea General","Decide lo más importante entre todos los asociados"],["Consejo de Administración","Orienta la cooperativa y toma decisiones de su marcha"],["Junta de Vigilancia","Control social: cuida el estatuto y los derechos de los asociados"],["Revisor Fiscal","Contador independiente que vigila cuentas y cumplimiento de la ley"]],e:"Unos dirigen, otros vigilan, y todos responden ante la asamblea."},
+ {id:"4.3",k:"vf",q:"El gerente decide por encima de la Asamblea General.",a:false,e:"Falso. El gerente ejecuta y la máxima autoridad es la asamblea."},
+ {id:"4.4",k:"mc",q:"¿Quién hace el control social, cuidando que se cumplan el estatuto y los derechos y deberes?",o:["La Junta de Vigilancia","Los proveedores","Cualquier vecino"],a:0,e:"Es la Junta de Vigilancia, elegida por la asamblea."},
+ {id:"4.5",k:"mc",q:"Usted no entiende cómo se gastó un dinero de la cooperativa. ¿Qué es lo mejor?",o:["Preguntar en la asamblea o pedir información al Consejo y a la Junta de Vigilancia","Dejar de entregar el café","Hablar mal por WhatsApp"],a:0,e:"Preguntar por los canales de la cooperativa es su derecho y ayuda a todos."}
+ ]},
+{id:5,t:"La cosecha compartida",s:"Aportes, excedentes y fondos",e:"💰",
+ ls:[
+ {t:"Mis aportes",p:["Los aportes son el capital de la cooperativa: con ellos tiene con qué trabajar. Quedan registrados a nombre del asociado y, según la ley y el estatuto, se le devuelven cuando se retira, con los descuentos que correspondan."],tip:"Los aportes son su parte de la cooperativa, no un regalo."},
+ {t:"El excedente",p:["Cuando al cerrar el año los ingresos superan los gastos, queda un excedente. La asamblea decide qué hacer con él, pero la ley manda como mínimo:","<ul class='plain'><li><b>20%</b> para la reserva que protege los aportes.</li><li><b>20%</b> para el fondo de educación.</li><li><b>10%</b> para el fondo de solidaridad.</li></ul>El resto lo decide la asamblea: por ejemplo, devolverlo a los asociados según lo que usaron los servicios, o aumentar los aportes."],tip:"Se reparte según lo que usted trabajó con la cooperativa, no según quién tiene más plata."},
+ {t:"Los fondos son para todos",p:["<b>Reserva:</b> cuida el capital si llega a haber pérdidas.","<b>Fondo de educación:</b> paga la formación, como este curso.","<b>Fondo de solidaridad:</b> ayuda a asociados que pasan por momentos difíciles."],tip:"Lo que se ahorra y se invierte bien, le sirve a toda la familia cafetera."}
+ ],
+ qs:[
+ {id:"5.1",k:"mc",q:"Del excedente, ¿qué porcentajes mínimos manda la ley?",o:["20% reserva, 20% educación y 10% solidaridad","5% para cada fondo","Ninguno: lo reparte el gerente"],a:0,e:"Como mínimo: 20% reserva de protección de aportes, 20% educación y 10% solidaridad."},
+ {id:"5.2",k:"mc",q:"¿Quién decide qué se hace con el resto del excedente?",o:["La Asamblea General","El gerente solo","El vecino de la vereda"],a:0,e:"La Asamblea General decide, siempre dentro de lo que dice la ley."},
+ {id:"5.3",k:"vf",q:"Una forma de devolver excedentes es según lo que cada asociado usó de los servicios de la cooperativa.",a:true,e:"Correcto. Se premia el trabajo con la cooperativa, no el capital."},
+ {id:"5.4",k:"match",q:"Una cada fondo con su uso.",pairs:[["Reserva de protección de aportes","Cuida el capital si hay pérdidas"],["Fondo de educación","Paga capacitaciones como este curso"],["Fondo de solidaridad","Ayuda a asociados en momentos difíciles"],["Aportes","Capital que el asociado deja en la cooperativa"]],e:"Cada peso del excedente tiene un propósito."},
+ {id:"5.5",k:"vf",q:"Los aportes son un regalo a la cooperativa y nunca se devuelven.",a:false,e:"Falso. Los aportes son del asociado y se le devuelven al retirarse, según la ley y el estatuto."}
+ ]}
+];
+var FINAL={id:"F",t:"La gran cosecha",s:"Prueba final",e:"🏆"};
+</script>
+<script>
+/* ===== LÓGICA ===== */
+var LS="cafinorte_ruta_coop_v1";
+var app=document.getElementById("app");
+var DB=loadDB(),S=null,V="welcome",M=null,SEL=null;
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function loadDB(){try{var d=JSON.parse(localStorage.getItem(LS));if(d&&d.users)return d}catch(e){}return{cur:null,users:{}}}
+function save(){try{if(S){DB.users[S.id]=S;DB.cur=S.id}localStorage.setItem(LS,JSON.stringify(DB))}catch(e){}}
+function fnv(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)>>>0}return h.toString(16).toUpperCase().padStart(8,"0")}
+function rpc(fn,args){
+ if(!CFG.api)return Promise.reject(new Error("noapi"));
+ var h={"Content-Type":"application/json",apikey:CFG.key};if(/^eyJ/.test(CFG.key))h.Authorization="Bearer "+CFG.key;
+ var ctl=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ctl)ctl.abort()},20000);
+ return fetch(CFG.api.replace(/\/$/,"")+"/rest/v1/rpc/"+fn,{method:"POST",headers:h,body:JSON.stringify(args||{}),signal:ctl?ctl.signal:undefined})
+  .then(function(r){clearTimeout(t);if(!r.ok)throw new Error("http"+r.status);return r.json()},function(e){clearTimeout(t);throw e});
+}
+var SM={st:"load",msg:""};
+var ERR={no_padron:"Su cédula no aparece en la lista de personas autorizadas para este curso. Escríbale a la cooperativa para que revisen su caso.",
+ limite_dia:"Hoy ya presentó la prueba final. Puede volver a intentarlo mañana; mientras tanto, repase las paradas.",
+ ya_certificado:"Esta cédula ya tiene su certificado. Si lo perdió, pídale ayuda a la cooperativa.",
+ expirado:"Pasó demasiado tiempo desde que empezó la prueba y ya no se pudo recibir. Puede volver a intentarlo mañana.",
+ ya_enviado:"Esta prueba ya fue enviada.",intento_invalido:"No se encontró esa prueba. Empiece una nueva desde el mapa.",
+ datos_invalidos:"Revise su nombre y su cédula.",banco_incompleto:"La prueba aún no está lista. Avise a la cooperativa."};
+function newUser(id,name,mun){return{v:1,id:id,name:name,mun:mun,lv:{},final:{done:false,best:0,bestRight:0},cur:null,start:new Date().toISOString()}}
+function QMAP(){var m={};LV.forEach(function(l){l.qs.forEach(function(q){m[q.id]=q})});return m}
+var QM=QMAP();
+function lvOf(id){return LV.filter(function(l){return l.id==id})[0]}
+function doneCount(){return LV.filter(function(l){return S.lv[l.id]&&S.lv[l.id].done}).length}
+function points(){var p=0;LV.forEach(function(l){var x=S.lv[l.id];if(x){p+=x.bestRight*10;if(x.done)p+=20}});if(S.final.bestRight)p+=S.final.bestRight*10;if(S.final.done)p+=50;return p}
+function rank(){var d=doneCount();if(S.final.done)return"Cooperado certificado";return["Semilla","Almácigo","Cafeto joven","Cafeto en flor","Cafeto en cosecha","Caficultor cooperador"][d]}
+function unlocked(i){return i===0||(S.lv[LV[i-1].id]&&S.lv[LV[i-1].id].done)}
+function allDone(){return doneCount()===LV.length}
+var BEAN='<svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="6.5" ry="10" transform="rotate(30 12 12)" fill="currentColor"/><path d="M8.5 3.5c4.5 4-1 11 7 17" stroke="#1A1A1A" fill="none" stroke-width="1.6" stroke-linecap="round"/></svg>';
+var GRANO='<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse cx="32" cy="38" rx="17" ry="22" fill="#6b3f23"/><path d="M26 18c9 9-2 22 12 38" stroke="#4a2814" fill="none" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="32" cy="17" rx="22" ry="5.5" fill="#F2B705"/><path d="M20 17c0-9 5-13 12-13s12 4 12 13z" fill="#e6a900"/><circle cx="26" cy="38" r="2.6" fill="#fff"/><circle cx="38" cy="38" r="2.6" fill="#fff"/><circle cx="26.6" cy="38.4" r="1.2" fill="#1A1A1A"/><circle cx="38.6" cy="38.4" r="1.2" fill="#1A1A1A"/><path d="M26 46q6 6 12 0" stroke="#fff" fill="none" stroke-width="2.2" stroke-linecap="round"/></svg>';
+function stars(n){return'<span class="stars" aria-label="'+n+' de 3 estrellas">'+"★".repeat(n)+"<s>"+"★".repeat(3-n)+"</s></span>"}
+function starsFor(p){return p>=100?3:p>=85?2:p>=CFG.minimo?1:0}
+
+/* ---- vistas ---- */
+function header(){
+ return'<header class="top"><div class="wrap"><img src="'+LOGO+'" alt="Logo de Cafinorte"><div class="brand">Cafinorte<small>La Ruta del Cafetero Cooperado</small></div>'+(S?'<div class="pill" title="Granitos de café">'+BEAN+points()+'</div>':'')+'</div></header>';
+}
+function footer(){return'<div class="foot">'+esc(CFG.coop)+" · NIT "+esc(CFG.nit)+'<br>Curso de formación en cooperativismo para asociados y caficultores</div>'}
+function draw(){
+ var b={welcome:vWelcome,map:vMap,lesson:vLesson,quiz:vQuiz,result:vResult,cert:vCert,code:vCode,restore:vRestore,sending:vSending}[V]();
+ app.innerHTML=header()+'<main><div class="wrap">'+b+'</div></main>'+footer();
+ window.scrollTo(0,0);
+ if(V==="cert")drawCert();
+ if(V==="quiz"&&M)bindMatch();
+}
+function go(v){V=v;draw()}
+
+function vWelcome(){
+ var users=Object.keys(DB.users).map(function(k){return DB.users[k]});
+ var h='<section class="card hero"><h1>¡Bienvenido, amigo caficultor!</h1><p>Esta es la <b>Ruta del Cafetero Cooperado</b>: cinco paradas cortas para conocer mejor su cooperativa, retos para ganar <b>granitos de café</b> y, al final, un <b>certificado</b> de Cafinorte.</p><p class="mut" style="color:#cfe9d7">Cada parada dura unos 10 minutos. Puede parar cuando quiera: su avance queda guardado.</p></section>';
+ if(users.length){h+='<section class="card"><h3>¿Quién va a continuar?</h3>'+users.map(function(u){return'<button class="btn ghost full" style="margin-bottom:10px" data-a="resume" data-id="'+esc(u.id)+'">Continuar como '+esc(u.name)+'</button>'}).join("")+'</section>'}
+ h+='<section class="card"><h3>'+(users.length?"Otra persona nueva":"Cuéntenos quién es")+'</h3>'+
+ '<label for="n">Nombre completo</label><input id="n" autocomplete="name" placeholder="Como quiere que salga en el certificado">'+
+ '<label for="c">Número de cédula</label><input id="c" inputmode="numeric" autocomplete="off" placeholder="Solo números">'+
+ '<label for="m">Municipio</label><select id="m"><option>Fresno</option><option>Palocabildo</option><option>Herveo</option><option>Falán</option><option>Mariquita</option><option>Otro</option></select>'+
+ '<label class="chk"><input type="checkbox" id="ac"> <span>Autorizo a '+esc(CFG.sigla)+' a registrar mi nombre, cédula, municipio y resultado de la prueba final para expedir y verificar mi certificado (Ley 1581 de 2012).</span></label>'+
+ '<p id="er" class="err" role="alert"></p><button class="btn full" data-a="start">☕ Empezar la ruta</button>'+
+ '<p class="mut">Las paradas se guardan en este aparato. Para la prueba final y el certificado sí necesita internet.</p></section>'+
+ '<p style="text-align:center"><button class="link" data-a="gorestore">Ya tengo un código de avance de otro celular</button></p>';
+ return h;
+}
+function vMap(){
+ var d=doneCount(),tot=LV.length+1,pct=Math.round((d+(S.final.done?1:0))/tot*100);
+ var h='<section class="card"><div class="stage"><span>🌱 Su cafetal</span><span>'+esc(rank())+'</span></div><div class="bar" role="progressbar" aria-valuenow="'+pct+'" aria-valuemin="0" aria-valuemax="100"><i style="width:'+pct+'%"></i></div><p class="mut" style="margin:8px 0 0">Hola, <b>'+esc(S.name.split(" ")[0])+'</b>. Lleva '+pct+'% de la ruta y '+points()+' granitos.</p></section>';
+ if(S.cur){var cl=S.cur.l==="F"?FINAL:lvOf(S.cur.l);h+='<section class="card" style="border-color:var(--y);background:#fffbe8"><h3>Usted iba en: '+esc(cl.t)+'</h3><button class="btn gold full" data-a="resumecur">Seguir donde iba →</button></section>'}
+ h+='<div class="path">';
+ LV.forEach(function(l,i){
+  var x=S.lv[l.id],dn=x&&x.done,ok=unlocked(i),now=ok&&!dn;
+  h+='<button class="node'+(dn?" done":"")+(!ok?" lock":"")+(now?" now":"")+'" '+(ok?'data-a="level" data-id="'+l.id+'"':'disabled')+'><span class="ic">'+(ok?(dn?"✅":l.e):"🔒")+'</span><span><b>Parada '+l.id+': '+esc(l.t)+'</b><span class="mut">'+esc(l.s)+'</span><br>'+(x?stars(x.stars||0):'<span class="mut">'+(ok?"Toque para empezar":"Termine la parada anterior")+'</span>')+'</span></button>';
+ });
+ var fOk=allDone(),fd=S.final.done&&!!S.final.code;
+ h+='<button class="node'+(fd?" done":"")+(!fOk?" lock":" now")+'" '+(fOk?'data-a="level" data-id="F"':'disabled')+'><span class="ic">'+(fOk?(fd?"✅":"🏆"):"🔒")+'</span><span><b>'+esc(FINAL.t)+'</b><span class="mut">Prueba final: 10 preguntas · se aprueba con '+CFG.minimo+'% · necesita internet</span><br>'+(fd?stars(S.final.stars||1):'<span class="mut">'+(fOk?"¡Ya casi tiene su certificado!":"Termine las 5 paradas")+'</span>')+'</span></button></div>';
+ if(fd)h+='<section class="card hero"><h3>🎓 ¡Ya es parte de los cooperados certificados!</h3><button class="btn gold full" data-a="gocert">Ver y guardar mi certificado</button></section>';
+ h+='<section class="card"><h3>Guardar mi avance</h3><p class="mut">Si cambia de celular, guarde su código de avance y péguelo en el nuevo.</p><div class="row"><button class="btn ghost" data-a="gocode">Mi código de avance</button><button class="btn ghost" data-a="switch">Cambiar de persona</button></div></section>';
+ return h;
+}
+function curLevel(){return S.cur.l==="F"?FINAL:lvOf(S.cur.l)}
+function dots(n,i){var s="";for(var k=0;k<n;k++)s+='<i class="'+(k<=i?"on":"")+'"></i>';return'<div class="dots">'+s+'</div>'}
+function vLesson(){
+ var L=curLevel(),i=S.cur.i,ls=L.ls[i],last=i===L.ls.length-1;
+ return'<section class="card"><p class="mut" style="margin:0">Parada '+L.id+' · '+esc(L.t)+' · Lección '+(i+1)+' de '+L.ls.length+'</p>'+dots(L.ls.length,i)+
+ '<h2>'+esc(ls.t)+'</h2>'+ls.p.map(function(p){return/^<ul/.test(p)?p:'<p>'+p+'</p>'}).join("")+
+ '<div class="tip">'+GRANO+'<div><b>Don Grano dice:</b><br>'+esc(ls.tip)+'</div></div>'+
+ '<button class="listen" data-a="say">🔊 Escuchar esta lección</button></section>'+
+ '<div class="row">'+(i>0?'<button class="btn ghost" data-a="prev">← Atrás</button>':'<button class="btn ghost" data-a="map">Al mapa</button>')+'<button class="btn" data-a="next">'+(last?"¡A los retos! 🎯":"Siguiente →")+'</button></div>';
+}
+function qList(){return S.cur.l==="F"?S.cur.qs:curLevel().qs.map(function(q){return q.id})}
+function vFinalQ(){
+ var c=S.cur,qs=c.srv.preguntas,i=c.i,q=qs[i],sel=c.ans[q.id],n=Object.keys(c.ans).length;
+ var h='<section class="card"><p class="mut" style="margin:0">'+esc(FINAL.t)+' · Pregunta '+(i+1)+' de '+qs.length+'</p>'+dots(qs.length,i)+'<h2>'+esc(q.pregunta)+'</h2>';
+ var opts=q.tipo==="vf"?[["✅ Verdadero",1],["❌ Falso (paja)",0]]:(q.opciones||[]).map(function(o,k){return[o,k]});
+ opts.forEach(function(o){h+='<button class="opt'+(sel===o[1]?" sel":"")+'" data-a="fans" data-v="'+o[1]+'">'+esc(o[0])+'</button>'});
+ h+='<p class="mut">En la prueba final no se muestra si acertó; el resultado sale al enviarla. Puede cambiar una respuesta antes de enviar.</p>';
+ h+='<div class="row">'+(i>0?'<button class="btn ghost" data-a="fprev">← Atrás</button>':'')+'<button class="btn" data-a="fnext"'+(sel===undefined?' disabled':'')+'>'+(i===qs.length-1?"Enviar mi prueba 📨":"Siguiente →")+'</button></div></section>';
+ return h;
+}
+function vSending(){
+ var h='<section class="card" style="text-align:center">';
+ if(SM.st==="load")h+='<div class="big">☕</div><h2>'+esc(SM.msg||"Un momento…")+'</h2><p class="mut">Esto necesita internet.</p>';
+ else if(SM.st==="net")h+='<h2>No hay conexión</h2><p>'+esc(SM.msg)+'</p><button class="btn full" data-a="'+SM.retry+'">Reintentar</button><button class="btn ghost full" style="margin-top:10px" data-a="map">Al mapa</button>';
+ else if(SM.st==="wait")h+='<h2>Revise con calma</h2><p>Para evitar envíos apresurados, podrá enviar su prueba en unos <b>'+SM.n+' segundos</b>. Aproveche para repasar sus respuestas.</p><button class="btn full" data-a="fsend">Enviar ahora</button><button class="btn ghost full" style="margin-top:10px" data-a="resumecur">Revisar mis respuestas</button>';
+ else h+='<h2>'+esc(SM.msg)+'</h2><button class="btn full" data-a="map">Al mapa</button>';
+ return h+'</section>';
+}
+function vQuiz(){
+ if(S.cur.l==="F")return vFinalQ();
+ var ids=qList(),i=S.cur.i,q=QM[ids[i]],L=curLevel(),res=S.cur.res[i],ans=res!==undefined;
+ var h='<section class="card"><p class="mut" style="margin:0">'+esc(L.t)+' · Reto '+(i+1)+' de '+ids.length+'</p>'+dots(ids.length,i)+'<h2>'+esc(q.q)+'</h2>';
+ if(q.k==="vf"){
+  [["Verdadero",true],["Falso (paja)",false]].forEach(function(o){
+   var c="opt";if(ans){if(o[1]===q.a)c+=" ok";else if(SEL===o[1])c+=" no";else c+=" dim"}
+   h+='<button class="'+c+'" '+(ans?"disabled":'data-a="ans" data-v="'+o[1]+'"')+'>'+(o[1]?"✅ ":"❌ ")+o[0]+'</button>';
+  });
+ }else if(q.k==="mc"){
+  q.o.forEach(function(o,k){
+   var c="opt";if(ans){if(k===q.a)c+=" ok";else if(SEL===k)c+=" no";else c+=" dim"}
+   h+='<button class="'+c+'" '+(ans?"disabled":'data-a="ans" data-v="'+k+'"')+'>'+esc(o)+'</button>';
+  });
+ }else{
+  if(!M)M={l:null,done:[],errs:0,perm:[2,0,3,1]};
+  h+='<p class="mut">Toque una palabra y luego su significado.</p><div class="mgrid" id="mg">';
+  q.pairs.forEach(function(p,k){h+='<button class="opt'+(ans||M.done.indexOf(k)>-1?" lockd":"")+(M.l===k?" sel":"")+'" data-m="l" data-k="'+k+'"><b>'+esc(p[0])+'</b></button>';h+='<button class="opt'+(ans||M.done.indexOf(M.perm[k])>-1?" lockd":"")+'" data-m="r" data-k="'+M.perm[k]+'">'+esc(q.pairs[M.perm[k]][1])+'</button>'});
+  h+='</div>';
+ }
+ if(ans){h+='<div class="fb '+(res?"ok":"no")+'" role="status"><b>'+(res?"¡Muy bien! +10 granitos 🎉":"Casi. Esta vez no sumó granitos.")+'</b><br>'+esc(q.e)+'</div><button class="btn full" data-a="nextq">'+(i===ids.length-1?"Ver mi resultado →":"Siguiente reto →")+'</button>'}
+ return h+'</section>';
+}
+function bindMatch(){}
+function finishQ(ok){S.cur.res[S.cur.i]=ok;save();M=null;draw()}
+function vResult(){
+ var r=S.cur.r;var pass=r.pct>=CFG.minimo,isF=S.cur.l==="F";
+ var h='<section class="card" style="text-align:center"><div class="big">'+r.pct+'%</div><p><b>'+r.right+' de '+r.total+' respuestas correctas</b></p>'+stars(r.stars);
+ if(pass)h+='<h2 style="margin-top:12px">'+(isF?"¡Aprobó la prueba final!":"¡Parada superada!")+'</h2><p>Ganó <b>'+(r.right*10+(isF?50:20))+' granitos</b> en esta parada.</p>';
+ else if(isF)h+='<h2 style="margin-top:12px">Le faltó poquito</h2><p>Se aprueba con '+CFG.minimo+'%. Repase '+(r.repasar&&r.repasar.length?'las paradas <b>'+r.repasar.slice().sort().join(", ")+'</b>':'las paradas')+' y vuelva a intentarlo <b>mañana</b>; los granitos no se pierden.</p>';
+ else h+='<h2 style="margin-top:12px">Le faltó poquito</h2><p>Se aprueba con '+CFG.minimo+'%. Repase las lecciones y vuelva a intentarlo; los granitos no se pierden.</p>';
+ h+='</section>';
+ if(pass&&isF)h+='<button class="btn gold full" data-a="gocert">🎓 Ver mi certificado</button>';
+ else if(pass)h+='<button class="btn full" data-a="map">Seguir la ruta →</button>';
+ else if(isF)h+='<button class="btn full" data-a="map">Al mapa</button>';
+ else h+='<div class="row"><button class="btn red" data-a="level" data-id="'+S.cur.l+'" data-again="1">Repetir la parada</button><button class="btn ghost" data-a="map">Al mapa</button></div>';
+ return h;
+}
+function confetti(){var c=document.createElement("div");c.className="cf";var cols=["#006D34","#ED1B34","#8DBE23","#F2B705"];for(var i=0;i<40;i++){var e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cols[i%4];e.style.animationDelay=Math.random()*.6+"s";c.appendChild(e)}document.body.appendChild(c);setTimeout(function(){c.remove()},3500)}
+
+/* ---- acciones ---- */
+var act={
+ start:function(){
+  var n=$("#n").value.trim().replace(/\s+/g," "),c=$("#c").value.replace(/\D/g,""),m=$("#m").value;
+  if(n.split(" ").length<2){$("#er").textContent="Escriba su nombre y apellido.";return}
+  if(c.length<5||c.length>12){$("#er").textContent="Revise el número de cédula.";return}
+  if(!$("#ac").checked){$("#er").textContent="Para continuar, marque la autorización de datos.";return}
+  var enter=function(){if(DB.users[c]){S=DB.users[c];S.name=n}else S=newUser(c,n,m);save();go("map")};
+  $("#er").textContent="Revisando…";
+  rpc("validar_cedula",{p_cedula:c}).then(function(r){
+   if(r&&r.ok===false){$("#er").textContent="Revise el número de cédula.";return}
+   if(r&&r.padron&&!r.en_padron){$("#er").textContent=ERR.no_padron;return}
+   enter();
+  },function(){enter()});
+ },
+ resume:function(d){S=DB.users[d.id];save();go("map")},
+ gorestore:function(){go("restore")},
+ map:function(){go("map")},
+ switch:function(){S=null;DB.cur=null;save();go("welcome")},
+ level:function(d){
+  var id=d.id==="F"?"F":+d.id;
+  if(id==="F"){if(S.cur&&S.cur.l==="F"&&S.cur.srv){act.resumecur();return}act.startfinal();return}
+  S.cur={l:id,ph:"l",i:0,res:[]};
+  M=null;SEL=null;save();go("lesson");
+ },
+ startfinal:function(){
+  if(!CFG.api){SM={st:"err",msg:"La prueba final aún no está habilitada. Avise a la cooperativa."};go("sending");return}
+  SM={st:"load",msg:"Preparando su prueba…"};go("sending");
+  rpc("iniciar_final",{p_cedula:S.id,p_nombre:S.name,p_municipio:S.mun}).then(function(r){
+   if(!r||!r.ok){SM={st:"err",msg:ERR[r&&r.error]||"No se pudo iniciar la prueba. Intente de nuevo más tarde."};go("sending");return}
+   S.cur={l:"F",ph:"q",i:0,res:[],ans:{},srv:{intento:r.intento,preguntas:r.preguntas,t0:Date.now()}};
+   M=null;SEL=null;save();go("quiz");
+  },function(){SM={st:"net",msg:"No se pudo conectar para iniciar la prueba. Revise su señal o sus datos e intente de nuevo.",retry:"startfinal"};go("sending")});
+ },
+ fans:function(d){var q=S.cur.srv.preguntas[S.cur.i];S.cur.ans[q.id]=+d.v;save();draw()},
+ fprev:function(){if(S.cur.i>0){S.cur.i--;save();draw()}},
+ fnext:function(){var n=S.cur.srv.preguntas.length;if(S.cur.i<n-1){S.cur.i++;save();draw()}else act.fsend()},
+ fsend:function(){
+  SM={st:"load",msg:"Enviando su prueba…"};go("sending");
+  rpc("enviar_final",{p_intento:S.cur.srv.intento,p_respuestas:S.cur.ans}).then(function(r){
+   if(!r||!r.ok){
+    if(r&&r.error==="muy_rapido"){SM={st:"wait",n:r.faltan||30};go("sending");return}
+    S.cur=null;save();SM={st:"err",msg:ERR[r&&r.error]||"No se pudo recibir la prueba."};go("sending");return}
+   var f=S.final,st=starsFor(r.puntaje);
+   f.bestRight=Math.max(f.bestRight||0,r.correctas);f.best=Math.max(f.best||0,r.puntaje);
+   if(r.aprobado){f.done=true;f.stars=st;f.score=r.puntaje;f.date=r.fecha;f.code=r.codigo;f.nombre=r.nombre;f.mun=r.municipio}
+   S.cur={l:"F",ph:"r",i:0,res:[],r:{right:r.correctas,total:r.total,pct:r.puntaje,stars:st,repasar:r.repasar||[]}};
+   save();if(r.aprobado)confetti();go("result");
+  },function(){SM={st:"net",msg:"Sus respuestas están guardadas en este celular. Cuando tenga señal, toque «Reintentar». Tiene hasta 90 minutos desde que empezó la prueba.",retry:"fsend"};go("sending")});
+ },
+ resumecur:function(){M=null;SEL=null;go(S.cur.ph==="r"?"result":S.cur.ph==="q"?"quiz":"lesson")},
+ prev:function(){S.cur.i--;save();go("lesson")},
+ next:function(){var L=curLevel();if(S.cur.i<L.ls.length-1){S.cur.i++;save();go("lesson")}else{S.cur.ph="q";S.cur.i=0;S.cur.res=[];save();SEL=null;go("quiz")}},
+ say:function(){var L=curLevel(),l=L.ls[S.cur.i];speak(l.t+". "+l.p.join(" ").replace(/<[^>]+>/g," ")+" Don Grano dice: "+l.tip)},
+ ans:function(d){
+  var q=QM[qList()[S.cur.i]],v=q.k==="vf"?d.v==="true":+d.v;SEL=v;
+  var ok=q.k==="vf"?v===q.a:v===q.a;
+  finishQ(ok);
+ },
+ nextq:function(){
+  var ids=qList();SEL=null;M=null;
+  if(S.cur.i<ids.length-1){S.cur.i++;save();draw();return}
+  finishLevel();
+ },
+ gocert:function(){go("cert")},
+ gocode:function(){go("code")},
+ copy:function(){var t=$("#code");t.select();try{navigator.clipboard.writeText(t.value).then(function(){$("#cm").textContent="¡Copiado!"},function(){$("#cm").textContent="Mantenga oprimido el texto y copie."})}catch(e){document.execCommand&&document.execCommand("copy");$("#cm").textContent="Copiado."}},
+ restore:function(){
+  var t=$("#rc").value.trim(),u=decodeCode(t);
+  if(!u){$("#er").textContent="Ese código no es válido. Cópielo completo, sin espacios de más.";return}
+  var ex=DB.users[u.id],cnt=function(x){return Object.keys(x.lv).filter(function(k){return x.lv[k].done}).length+(x.final.done?1:0)};
+  if(!ex||cnt(u)>=cnt(ex))DB.users[u.id]=u;
+  S=DB.users[u.id];save();go("map");
+ },
+ share:function(){shareCert()},
+ print:function(){try{window.print()}catch(e){}}
+};
+app.addEventListener("click",function(e){
+ var m=e.target.closest("[data-m]");
+ if(m){matchTap(m);return}
+ var b=e.target.closest("[data-a]");if(!b||b.disabled)return;
+ var f=act[b.dataset.a];if(f)f(b.dataset);
+});
+function matchTap(b){
+ var q=QM[qList()[S.cur.i]];if(!M||S.cur.res[S.cur.i]!==undefined)return;
+ var k=+b.dataset.k;
+ if(b.dataset.m==="l"){if(M.done.indexOf(k)>-1)return;M.l=k;draw();return}
+ if(M.l===null||M.done.indexOf(k)>-1)return;
+ if(k===M.l){M.done.push(k);M.l=null;if(M.done.length===q.pairs.length){finishQ(M.errs<=1);return}draw()}
+ else{M.errs++;b.classList.add("shake");M.l=null;setTimeout(draw,350)}
+}
+function finishLevel(){
+ var res=S.cur.res,right=res.filter(Boolean).length,total=res.length,pct=Math.round(right/total*100),st=starsFor(pct),pass=pct>=CFG.minimo,id=S.cur.l;
+ S.cur.r={right:right,total:total,pct:pct,stars:st};
+ {
+  var x=S.lv[id]||{bestRight:0,best:0,stars:0,done:false};
+  x.bestRight=Math.max(x.bestRight,right);x.best=Math.max(x.best,pct);x.stars=Math.max(x.stars,st);if(pass)x.done=true;S.lv[id]=x;
+ }
+ var r=S.cur.r;S.cur.ph="r";save();
+ if(pass)confetti();
+ go("result");
+}
+/* el resultado se guarda en cur.r; el mapa limpia cur al volver */
+var _map=act.map;act.map=function(){if(S&&S.cur&&S.cur.ph==="r"){S.cur=null;save()}_map()};
+var _gc=act.gocert;act.gocert=function(){if(S&&S.cur&&S.cur.ph==="r"){S.cur=null;save()}_gc()};
+var _lv=act.level;act.level=function(d){_lv(d)};
+
+function speak(t){try{var s=window.speechSynthesis;if(!s)return;s.cancel();var u=new SpeechSynthesisUtterance(t);u.lang="es-CO";u.rate=.92;var v=s.getVoices().filter(function(x){return/^es/i.test(x.lang)})[0];if(v)u.voice=v;s.speak(u)}catch(e){}}
+
+/* ---- código de avance ---- */
+function encodeCode(){
+ var o=JSON.parse(JSON.stringify(S));o.cur=null;
+ var p=btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+ return"CN1."+p+"."+fnv(p).slice(0,4);
+}
+function decodeCode(t){
+ try{var a=t.replace(/\s+/g,"").split(".");if(a[0]!=="CN1"||a.length!==3)return null;
+  if(fnv(a[1]).slice(0,4)!==a[2])return null;
+  var b=a[1].replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";
+  var u=JSON.parse(decodeURIComponent(escape(atob(b))));if(!u||!u.id||!u.name||!u.lv)return null;u.cur=null;if(!u.final||!u.final.code)u.final={done:false,best:0,bestRight:0};return u}catch(e){return null}
+}
+function vCode(){
+ return'<section class="card"><h2>Mi código de avance</h2><p>Este código guarda su avance y su certificado. <b>Envíeselo a usted mismo por WhatsApp</b> y, si cambia de celular o borra la información, péguelo en «Ya tengo un código».</p><textarea id="code" readonly>'+esc(encodeCode())+'</textarea><p id="cm" class="mut"></p><div class="row"><button class="btn" data-a="copy">📋 Copiar código</button><a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent("Mi código de avance de la Ruta del Cafetero Cooperado:\n"+encodeCode())+'">Enviar por WhatsApp</a></div></section><button class="btn ghost full" data-a="map">← Volver al mapa</button>';
+}
+function vRestore(){
+ return'<section class="card"><h2>Recuperar mi avance</h2><p>Pegue aquí el código que guardó.</p><textarea id="rc" placeholder="CN1...."></textarea><p id="er" class="err" role="alert"></p><button class="btn full" data-a="restore">Recuperar</button></section><button class="btn ghost full" data-a="switch">← Volver</button>';
+}
+
+/* ---- certificado ---- */
+function fechaLarga(iso){try{return new Date(iso+"T12:00:00").toLocaleDateString("es-CO",{day:"numeric",month:"long",year:"numeric"})}catch(e){return iso}}
+function vCert(){
+ return'<section class="card"><h2>🎓 Su certificado</h2><p class="mut noprint">Para guardarlo en el celular, oprima y mantenga sobre la imagen, o use los botones.</p><p id="vs" class="mut" role="status">Verificando su certificado…</p><img id="ci" class="cert" alt="Certificado de formación de Cafinorte"><canvas id="cv" hidden></canvas></section>'+
+ '<div class="row noprint"><a class="btn" id="dl" download="Certificado Cafinorte.png">⬇️ Descargar</a><button class="btn ghost" data-a="share">📤 Compartir</button><button class="btn ghost" data-a="print">🖨️ Imprimir</button></div>'+
+ '<section class="card noprint" style="margin-top:16px"><h3>Avise a la cooperativa</h3><p class="mut">Envíe un mensaje con su código de verificación para que quede constancia.</p><a class="btn gold full" id="wa" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a></section>'+
+ '<button class="btn ghost full noprint" data-a="map">← Volver al mapa</button>';
+}
+function wrap(x,t,mw,lh,y){var w=t.split(" "),l="";for(var i=0;i<w.length;i++){var tt=l?l+" "+w[i]:w[i];if(x.measureText(tt).width>mw&&l){x.fillText(l,800,y);y+=lh;l=w[i]}else l=tt}x.fillText(l,800,y);return y}
+async function drawCert(){
+ var cv=$("#cv");if(!cv)return;
+ var code=S.final.code,F={name:S.name,mun:S.mun,date:S.final.date,score:S.final.score,id:S.id},vs=$("#vs");
+ if(!code){if(vs)vs.textContent="Todavía no tiene un certificado registrado. Presente la prueba final desde el mapa.";return}
+ var ver=null;
+ try{ver=await rpc("verificar_certificado",{p_codigo:code})}catch(e){ver=null}
+ if(ver&&ver.ok===false){if(vs)vs.textContent="Este código no está registrado en la cooperativa. Si cree que es un error, comuníquese con ella.";return}
+ if(ver&&ver.ok){
+  if(ver.estado==="anulado"){if(vs)vs.textContent="Este certificado fue anulado por la cooperativa.";return}
+  if(String(S.id).slice(-3)!==String(ver.cedula_parcial).slice(-3)){if(vs)vs.textContent="Este código pertenece a otra persona.";return}
+  F={name:ver.nombre,mun:ver.municipio||S.mun,date:ver.fecha,score:ver.puntaje,id:S.id};
+  if(vs)vs.textContent="✅ Certificado verificado en el registro de la cooperativa.";
+ }else if(vs)vs.textContent="⚠️ No se pudo verificar ahora (sin internet). Cuando tenga señal, abra esta pantalla otra vez.";
+ try{await document.fonts.load('700 60px "Palanquin Dark"');await document.fonts.load('400 30px "DM Sans"');await document.fonts.load('700 30px "DM Sans"')}catch(e){}
+ var W=1600,H=1131,x=cv.getContext("2d");cv.width=W;cv.height=H;
+ x.fillStyle="#FAF9F6";x.fillRect(0,0,W,H);
+ x.strokeStyle="#006D34";x.lineWidth=14;x.strokeRect(36,36,W-72,H-72);
+ x.strokeStyle="#F2B705";x.lineWidth=3;x.strokeRect(62,62,W-124,H-124);
+ x.fillStyle="#006D34";x.fillRect(36,36,W-72,16);
+ var cs=[[36,36],[W-36,36],[36,H-36],[W-36,H-36]];cs.forEach(function(c){x.fillStyle="#ED1B34";x.beginPath();x.arc(c[0],c[1],22,0,7);x.fill();x.fillStyle="#8DBE23";x.beginPath();x.arc(c[0],c[1],10,0,7);x.fill()});
+ var im=new Image();im.src=LOGO;try{await im.decode()}catch(e){}
+ x.drawImage(im,800-70,92,140,140);
+ x.textAlign="center";x.fillStyle="#006D34";x.font='700 34px "Palanquin Dark",sans-serif';x.fillText(CFG.coop.toUpperCase(),800,284);
+ x.fillStyle="#404040";x.font='400 24px "DM Sans",sans-serif';x.fillText(CFG.sigla+"  ·  NIT "+CFG.nit,800,322);
+ x.fillStyle="#1A1A1A";x.font='700 74px "Palanquin Dark",sans-serif';x.fillText("CERTIFICADO DE FORMACIÓN",800,424);
+ x.fillStyle="#8DBE23";x.fillRect(560,446,480,8);
+ x.fillStyle="#404040";x.font='400 30px "DM Sans",sans-serif';x.fillText("La cooperativa certifica que",800,516);
+ var nm=F.name.toUpperCase(),fs=84;x.font='700 '+fs+'px "Palanquin Dark",sans-serif';while(x.measureText(nm).width>1250&&fs>40){fs-=4;x.font='700 '+fs+'px "Palanquin Dark",sans-serif'}
+ x.fillStyle="#006D34";x.fillText(nm,800,616);
+ x.fillStyle="#404040";x.font='500 30px "DM Sans",sans-serif';x.fillText("C.C. "+F.id.replace(/\B(?=(\d{3})+(?!\d))/g,".")+"  ·  Municipio de "+F.mun,800,668);
+ x.font='400 31px "DM Sans",sans-serif';x.fillStyle="#1A1A1A";
+ var y=wrap(x,"aprobó el curso de formación «La Ruta del Cafetero Cooperado», sobre cooperativismo: qué es una cooperativa, principios cooperativos, derechos y deberes del asociado, órganos de la cooperativa, aportes y excedentes; con una intensidad de "+CFG.horas+" horas y un puntaje final de "+F.score+"%.",1200,46,744);
+ x.fillStyle="#404040";x.font='400 28px "DM Sans",sans-serif';x.fillText("Expedido el "+fechaLarga(F.date)+".",800,y+58);
+ x.strokeStyle="#1A1A1A";x.lineWidth=2;x.beginPath();x.moveTo(250,985);x.lineTo(750,985);x.stroke();
+ x.fillStyle="#1A1A1A";x.font='700 26px "DM Sans",sans-serif';x.fillText(CFG.gerente||CFG.cargo,500,1021);
+ x.font='400 22px "DM Sans",sans-serif';x.fillStyle="#5b5b5b";x.fillText((CFG.gerente?CFG.cargo+" · ":"")+CFG.sigla,500,1050);
+ x.fillStyle="#5b5b5b";x.font='400 22px "DM Sans",sans-serif';x.fillText("Código de verificación",1070,968);
+ x.fillStyle="#ED1B34";x.font='700 40px "Palanquin Dark",sans-serif';x.fillText(code,1070,1018);
+ var vurl=CFG.verify?CFG.verify+(CFG.verify.indexOf("?")>-1?"&":"?")+"c="+encodeURIComponent(code):"";
+ x.fillStyle="#5b5b5b";x.font='400 17px "DM Sans",sans-serif';x.fillText(CFG.verify?"Verifique en "+CFG.verify.replace(/^https?:\/\//,"").replace(/\?.*$/,""):"",1070,1048);
+ if(vurl&&window.qrcode){var qr=qrcode(0,"L");qr.addData(vurl);qr.make();var n=qr.getModuleCount(),sz=150,m=Math.floor(sz/(n+2)),ox=1350+Math.floor((sz+24-m*n)/2),oy=885+Math.floor((sz+24-m*n)/2);
+  x.fillStyle="#fff";x.fillRect(1350,885,sz+24,sz+24);x.fillStyle="#1A1A1A";
+  for(var r=0;r<n;r++)for(var c2=0;c2<n;c2++)if(qr.isDark(r,c2))x.fillRect(ox+c2*m,oy+r*m,m,m)}
+ var url=cv.toDataURL("image/png"),ci=$("#ci");if(ci)ci.src=url;
+ var dl=$("#dl");if(dl){dl.href=url;dl.download="Certificado Cafinorte - "+F.name+".png"}
+ var wa=$("#wa");if(wa){var msg="Hola, soy "+F.name+" (C.C. "+S.id+"), de "+F.mun+". Terminé el curso de cooperativismo de Cafinorte con "+F.score+"%. Mi código de verificación es "+code+".";wa.href="https://wa.me/"+CFG.whatsapp+"?text="+encodeURIComponent(msg)}
+}
+function shareCert(){
+ var cv=$("#cv");if(!cv)return;
+ cv.toBlob(function(b){try{var f=new File([b],"Certificado Cafinorte.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f],title:"Certificado Cafinorte"}).catch(function(){});else alert("Mantenga oprimida la imagen del certificado para guardarla o compartirla.")}catch(e){}},"image/png");
+}
+
+/* ---- arranque ---- */
+(function(){
+ if(DB.cur&&DB.users[DB.cur]){S=DB.users[DB.cur];if(S.cur&&S.cur.ph==="r")S.cur=null;V="map"}
+ draw();
+ try{if("serviceWorker"in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register("sw.js").catch(function(){})}catch(e){}
+})();
+</script>
+</body>
+</html>
